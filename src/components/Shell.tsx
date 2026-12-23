@@ -115,7 +115,7 @@ export function Footer() {
   const row = 'flex min-h-11 items-center gap-3 text-steel transition-colors hover:text-paper'
   return (
     <footer className="border-t border-line pb-24 md:pb-0">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-[1.6fr_1fr_.7fr] lg:py-24">
+      <div className="wrap grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_auto] lg:py-24">
         <div>
           <p className="max-w-[14ch] font-display text-5xl leading-[.96] font-extrabold text-balance lg:text-6xl">{t(footer.line)}</p>
           <button type="button" onClick={() => startBooking()} className="btn btn-primary mt-8">{t(common.book)}</button>
@@ -145,7 +145,7 @@ export function Toasts({ items }: { items: { id: number; text: string }[] }) {
       <AnimatePresence>
         {items.map((item) => (
           <m.p
-            key={item.id} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8, transition: { duration: 0.16 } }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            key={item.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8, transition: { duration: 0.16 } }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-md rounded-control bg-paper px-5 py-3 text-[0.9375rem] font-medium text-ink shadow-[0_12px_32px_rgb(0_0_0/.5)]"
           >
             {item.text}
