@@ -41,7 +41,7 @@ export function light(renderer: WebGLRenderer, scene: Scene) {
 }
 
 /** Circular machining marks: anisotropy direction in RG, strength in B. */
-function machining(size = 512): { anisotropy: CanvasTexture; bump: CanvasTexture } {
+function machining(size = 384): { anisotropy: CanvasTexture; bump: CanvasTexture } {
   const make = (paint: (r: number, angle: number) => [number, number, number]) => {
     const canvas = document.createElement('canvas')
     canvas.width = canvas.height = size
@@ -52,7 +52,12 @@ function machining(size = 512): { anisotropy: CanvasTexture; bump: CanvasTexture
         for (let x = 0; x < size; x++) {
           const dx = x - size / 2 + 0.5
           const dy = size / 2 - y - 0.5
-          image.data.set([...paint(Math.hypot(dx, dy) / (size / 2), Math.atan2(dy, dx)), 255], (y * size + x) * 4)
+          const color = paint(Math.hypot(dx, dy) / (size / 2), Math.atan2(dy, dx))
+          const at = (y * size + x) * 4
+          image.data[at] = color[0]
+          image.data[at + 1] = color[1]
+          image.data[at + 2] = color[2]
+          image.data[at + 3] = 255
         }
       }
       ctx.putImageData(image, 0, 0)
@@ -99,7 +104,11 @@ export function createDisc(): Group {
     const rows = a % 2 ? [1.33, 1.58, 1.83] : [1.24, 1.46, 1.71]
     rows.forEach((r) => {
       const angle = (a / arms) * Math.PI * 2 + (r - RING_INNER) * 0.34
-      face.holes.push(new Path().absarc(Math.cos(angle) * r, Math.sin(angle) * r, 0.05, 0, Math.PI * 2, true))
+      // Few points per hole: a full-resolution circle here would cost most of the scene's triangles.
+      face.holes.push(new Path(Array.from({ length: 13 }, (_, i) => {
+        const turn = (-i / 12) * Math.PI * 2
+        return new Vector2(Math.cos(angle) * r + Math.cos(turn) * 0.05, Math.sin(angle) * r + Math.sin(turn) * 0.05)
+      })))
     })
   }
   const plate = new ExtrudeGeometry(face, { depth: 0.09, bevelEnabled: true, bevelSize: 0.014, bevelThickness: 0.014, bevelSegments: 2, curveSegments: 72 })

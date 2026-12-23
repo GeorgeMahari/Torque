@@ -1,14 +1,14 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useMemo, useRef } from 'react'
-import type { Group } from 'three'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { NeutralToneMapping, type Group } from 'three'
 import { brand } from '../content'
 import { createCaliper, createDisc, dispose, heroView, light } from './brake'
 
-function Brake({ onReady }: { onReady: () => void }) {
+function Brake({ onReady, onCompiled }: { onReady: () => void; onCompiled: () => void }) {
   const stage = useRef<Group>(null)
   const pointer = useRef({ x: 0, y: 0 })
   const motion = useRef({ speed: 0, scrollY: 0, frames: 0 })
-  const size = useThree((state) => state.size)
+  const { gl, scene, camera } = useThree()
   const { disc, caliper } = useMemo(() => {
     const d = createDisc()
     d.rotation.z = heroView.spin
@@ -28,6 +28,13 @@ function Brake({ onReady }: { onReady: () => void }) {
     }
   }, [disc, caliper])
 
+  // Compile shaders off the main thread, then start drawing.
+  useEffect(() => {
+    let current = true
+    void gl.compileAsync(scene, camera).then(() => { if (current) onCompiled() })
+    return () => { current = false }
+  }, [gl, scene, camera, onCompiled])
+
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05)
     const now = motion.current
@@ -46,7 +53,7 @@ function Brake({ onReady }: { onReady: () => void }) {
   })
 
   return (
-    <group ref={stage} rotation={[heroView.tilt[0], heroView.tilt[1], 0]} key={size.width > 0 ? 'on' : 'off'}>
+    <group ref={stage} rotation={[heroView.tilt[0], heroView.tilt[1], 0]}>
       <primitive object={disc} />
       <primitive object={caliper} />
     </group>
@@ -54,13 +61,15 @@ function Brake({ onReady }: { onReady: () => void }) {
 }
 
 export default function HeroScene({ active, onReady }: { active: boolean; onReady: () => void }) {
+  const [compiled, setCompiled] = useState(false)
+  const onCompiled = useCallback(() => setCompiled(true), [])
   return (
     <Canvas
-      aria-hidden="true" dpr={[1, 1.75]} frameloop={active ? 'always' : 'never'}
-      camera={{ fov: heroView.fov, position: [...heroView.position] }} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+      aria-hidden="true" dpr={[1, 1.75]} frameloop={active && compiled ? 'always' : 'never'}
+      camera={{ fov: heroView.fov, position: [...heroView.position] }} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMapping: NeutralToneMapping }}
       onCreated={({ gl, scene }) => light(gl, scene)}
     >
-      <Brake onReady={onReady} />
+      <Brake onReady={onReady} onCompiled={onCompiled} />
     </Canvas>
   )
 }
