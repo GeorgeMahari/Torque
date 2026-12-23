@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { useApp } from '../app-context'
+import { DemoLabel } from '../components/DemoLabel'
 import { Picture } from '../components/Picture'
 import { beforeAfter as copy } from '../content'
 
@@ -15,7 +16,7 @@ export function BeforeAfter() {
           <div className="after absolute inset-0"><Picture {...image} name={copy.afterImage} alt={t(copy.afterAlt)} /></div>
           <span className={`absolute bottom-4 left-4 rounded-control bg-ink px-3 py-1.5 text-sm font-medium transition-opacity ${pos < 18 ? 'opacity-0' : ''}`}>{t(copy.before)}</span>
           <span className={`absolute right-4 bottom-4 rounded-control bg-ink px-3 py-1.5 text-sm font-medium transition-opacity ${pos > 82 ? 'opacity-0' : ''}`}>{t(copy.after)}</span>
-          <span className="demo absolute top-4 left-4 bg-ink">{t(copy.demoNote)}</span>
+          <DemoLabel text={copy.demoNote} className="absolute top-4 left-4 bg-ink" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-(--pos) w-0.5 -translate-x-1/2 bg-paper">
             <span className="absolute top-1/2 left-1/2 grid size-14 -translate-1/2 place-items-center rounded-full bg-paper text-ink">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5" /></svg>

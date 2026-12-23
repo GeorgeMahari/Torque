@@ -42,7 +42,7 @@ export function Calculator() {
                   <AnimatePresence initial={false}>
                     {lines.map(({ service, price }) => (
                       <m.li
-                        key={service.id} layout="position" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                        key={service.id} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                         className="flex justify-between gap-4 border-b border-line py-2.5"
                       >
                         <span>{t(service.name)}</span><span className="tabular-nums">{money(price, lang)}</span>

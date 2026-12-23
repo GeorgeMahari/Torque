@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { prefersReducedMotion, useApp } from '../app-context'
+import { DemoLabel } from '../components/DemoLabel'
 import { Arrow, Back, Star } from '../components/icons'
 import { reviews as copy } from '../content'
 import { fill } from '../lib/format'
@@ -12,7 +13,7 @@ export function Reviews() {
     const el = list.current
     if (!el) return
     const check = () => setEdge(el.scrollLeft < 8 ? 'start' : el.scrollLeft + el.clientWidth > el.scrollWidth - 8 ? 'end' : null)
-    check()
+    // No check on mount: it would force a layout while the page is starting, and the list always starts at the start.
     el.addEventListener('scroll', check, { passive: true })
     return () => el.removeEventListener('scroll', check)
   }, [])
@@ -26,7 +27,7 @@ export function Reviews() {
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 lg:mb-12">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <h2 className="title">{t(copy.title)}</h2>
-            <span className="demo">{t(copy.demoNote)}</span>
+            <DemoLabel text={copy.demoNote} />
           </div>
           <div className="flex gap-2">
             <button type="button" className="icon-btn border border-steel" disabled={edge === 'start'} onClick={() => step(-1)} aria-label={t(copy.previous)}><Back /></button>

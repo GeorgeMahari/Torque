@@ -1,4 +1,5 @@
 import { useApp, useNow } from '../app-context'
+import { DemoLabel } from '../components/DemoLabel'
 import { ContactLink } from '../components/ContactLink'
 import { Mark, Phone, Pin } from '../components/icons'
 import { business, common, location as copy } from '../content'
@@ -21,7 +22,7 @@ function DemoMap() {
         <path d="M300 480 310 620M560 420 575 620" stroke="#535b61" strokeWidth="20" fill="none" />
       </svg>
       <span className="absolute top-[56%] left-[53%] grid size-16 -translate-1/2 place-items-center rounded-full bg-ink shadow-[0_8px_24px_rgb(0_0_0/.5)]"><Mark size={38} /></span>
-      <span className="demo absolute bottom-4 left-4 bg-ink">{t(copy.mapNote)}</span>
+      <DemoLabel text={copy.mapNote} className="absolute bottom-4 left-4 bg-ink" />
     </div>
   )
 }

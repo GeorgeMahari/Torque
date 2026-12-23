@@ -1,6 +1,7 @@
 import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useApp, useNow } from '../app-context'
+import { DemoLabel } from '../components/DemoLabel'
 import { Confirmation } from '../booking/Confirmation'
 import { CarStep, ContactStep, ServiceStep, TimeStep, type Errors } from '../booking/Steps'
 import { Summary } from '../booking/Summary'
@@ -73,7 +74,7 @@ export function BookingSection() {
             <h2 className="title">{t(copy.title)}</h2>
             <p className="lead mt-3">{t(copy.text)}</p>
           </div>
-          {business.demo && <span className="demo">{t(copy.demoNote)}</span>}
+          {business.demo && <DemoLabel text={copy.demoNote} />}
         </div>
 
         <form ref={form} noValidate onSubmit={submit} data-hides-bar className="scroll-mt-20">
@@ -100,7 +101,7 @@ export function BookingSection() {
           </ol>
 
           <div className={`mt-7 grid gap-10 lg:mt-9 ${step < 4 ? 'lg:grid-cols-[1fr_320px] lg:gap-16' : ''}`}>
-            <div className="lg:min-h-[30rem]">
+            <div className="lg:min-h-[27rem]">
               <AnimatePresence mode="wait" initial={false}>
                 <m.div
                   key={step} initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20, transition: { duration: 0.14, ease: [0.55, 0, 1, 0.45] } }}

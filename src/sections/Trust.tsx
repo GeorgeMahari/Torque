@@ -1,6 +1,7 @@
 import { animate, useInView } from 'framer-motion'
 import { useEffect, useRef } from 'react'
 import { prefersReducedMotion, useApp } from '../app-context'
+import { DemoLabel } from '../components/DemoLabel'
 import { trust } from '../content'
 import { number } from '../lib/format'
 
@@ -41,7 +42,7 @@ export function Trust() {
             </li>
           ))}
         </ul>
-        <span className="demo mt-6 md:absolute md:-top-3.5 md:right-[clamp(16px,4vw,56px)] md:mt-0 md:bg-ink">{t(trust.demoNote)}</span>
+        <DemoLabel text={trust.demoNote} className="mt-6 md:absolute md:-top-3.5 md:right-[clamp(16px,4vw,56px)] md:mt-0 md:bg-ink" />
       </div>
     </section>
   )

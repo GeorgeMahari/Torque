@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useApp } from '../app-context'
 import { Arrow, Check, Clock, Close } from '../components/icons'
 import { Picture } from '../components/Picture'
@@ -20,7 +21,7 @@ export function Services() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {services.map((service) => (
             <li key={service.id} className="group relative flex flex-col overflow-hidden rounded-panel bg-panel outline-accent has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-3">
-              <div className="relative aspect-[16/10] overflow-hidden bg-[radial-gradient(70%_80%_at_50%_40%,#343a3f,var(--color-panel))] sm:aspect-[4/3]">
+              <div className="relative aspect-[4/3] overflow-hidden bg-[radial-gradient(70%_80%_at_50%_40%,#343a3f,var(--color-panel))]">
                 <Picture
                   name={service.image} widths={[480, 900]} sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw" alt="" width={900} height={675}
                   className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-hover:-rotate-1"
@@ -36,7 +37,11 @@ export function Services() {
                   <span className="flex items-center gap-2 text-steel"><Clock size={18} />{duration(service.minutes, lang)}</span>
                   <button
                     type="button" aria-haspopup="dialog" className="flex min-h-11 items-center gap-2 font-semibold outline-none before:absolute before:inset-0"
-                    onClick={() => { setOpen(service); drawer.current?.showModal() }}
+                    onClick={() => {
+                      // Render first, so the dialog can move focus to its close button.
+                      flushSync(() => setOpen(service))
+                      drawer.current?.showModal()
+                    }}
                   >
                     {t(common.details)}<span className="sr-only">: {t(service.name)}</span>
                     <span className="transition-transform duration-200 group-hover:translate-x-1"><Arrow size={18} /></span>

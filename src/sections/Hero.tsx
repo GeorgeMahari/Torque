@@ -64,10 +64,10 @@ export function Hero() {
         </div>
         <div
           ref={stage}
-          className="relative mt-4 -mb-[34vw] aspect-square w-[118vw] self-center md:absolute md:top-1/2 md:right-[max(-9vw,-130px)] md:m-0 md:w-[min(62vw,1000px)] md:-translate-y-1/2"
+          className="relative mt-4 -mb-[34vw] aspect-square w-[118vw] self-center md:absolute md:top-1/2 md:right-[max(-9vw,-130px)] md:m-0 md:-translate-y-1/2 lg:top-[4.5rem] lg:translate-y-0 2xl:-right-56 md:w-[min(60vw,1000px)]"
         >
           <Picture
-            name="hero" widths={[560, 840, 1200]} sizes="(min-width: 768px) min(62vw, 1000px), 118vw" alt={t(hero.imageAlt)} width={1200} height={1200} priority
+            name="hero" widths={[560, 840, 1200]} sizes="(min-width: 768px) min(60vw, 1000px), 118vw" alt={t(hero.imageAlt)} width={1200} height={1200} priority
             className={`absolute inset-0 size-full transition-opacity duration-500 ${ready ? 'opacity-0' : ''}`}
           />
           {mounted && (
