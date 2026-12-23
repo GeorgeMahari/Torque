@@ -48,7 +48,7 @@ Add `?tour` to the address. The page plays a guided walkthrough by itself: hero,
 
 ## Deploy
 
-Pushing to `main` runs the checks, builds with the right base path and publishes to GitHub Pages. If the first run cannot enable Pages, set **Settings > Pages > Source** to **GitHub Actions** and run it again.
+First set **Settings > Pages > Source** to **GitHub Actions**; the workflow cannot do this itself. After that, every push to `main` runs the checks, builds with the right base path and publishes to GitHub Pages.
 
 ## Quality checks
 
