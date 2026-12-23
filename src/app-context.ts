@@ -38,6 +38,26 @@ export function useNow(): LocalTime | null {
 
 export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
+/** Lays out one waiting section. Returns false when none is left. */
+function revealNext() {
+  const section = document.querySelector('.later')
+  section?.classList.remove('later')
+  return Boolean(section)
+}
+
+/** Lays out the off-screen sections one by one while the browser is idle. */
+export function revealSections() {
+  const idle = window.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 60))
+  const step = () => { if (revealNext()) idle(step) }
+  idle(step)
+}
+
+/** Heights must be real before scrolling somewhere, or the page would stop in the wrong place. */
+export function layOutEverything() {
+  document.querySelectorAll('.later').forEach((el) => el.classList.remove('later'))
+}
+
 export function scrollToId(id: string) {
+  layOutEverything()
   document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
 }

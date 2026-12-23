@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { carClasses, carMakes, services } from '../content'
-import { clock, duration, fill, money } from './format'
+import { business, carClasses, carMakes, languages, services } from '../content'
+import { clock, duration, fill, money, number } from './format'
 import { calendarFile } from './ics'
 import { estimate, servicePrice } from './pricing'
 import { addDays, addMonths, longestDay, monthGrid, nextWorkingDay, openStatus, readyAt, slotsOn, toInstant, workshopTime } from './schedule'
@@ -109,6 +109,17 @@ describe('format and validation', () => {
     expect(duration(45, 'ru')).toBe('45\u00a0мин')
     expect(money(89, 'en')).toBe('€89')
     expect(fill('Step {n} of {total}', { n: 2, total: 5 })).toBe('Step 2 of 5')
+  })
+  it('writes numbers and prices like the browser does', () => {
+    for (const lang of languages) {
+      const plain = (text: string) => text.replace(/\s/g, ' ')
+      const intl = (value: number, options: Intl.NumberFormatOptions) => plain(new Intl.NumberFormat(business.locales[lang], options).format(value))
+      for (const value of [0, 45, 999, 8400, 1234567]) {
+        expect(plain(number(value, lang))).toBe(intl(value, {}))
+        expect(plain(money(value, lang))).toBe(intl(value, { style: 'currency', currency: business.currency.code, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }))
+      }
+      expect(plain(number(4.9, lang, 1))).toBe(intl(4.9, { minimumFractionDigits: 1 }))
+    }
   })
   it('validates contact fields', () => {
     expect(isPhone('+00 000 000 000')).toBe(true)

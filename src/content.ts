@@ -39,7 +39,14 @@ export const business = {
   demo: true,
   /** Used for canonical links and the sitemap when SITE_URL is not set at build time. */
   siteUrl: 'https://example.com',
-  currency: 'EUR',
+  /** `code` is for search engines and calendars, `symbol` is what visitors see. */
+  currency: { code: 'EUR', symbol: '€' },
+  /** How each language writes numbers and prices. \u00a0 is a space that never breaks a line. */
+  numbers: {
+    en: { thousands: ',', decimal: '.', price: '{symbol}{amount}' },
+    ro: { thousands: '.', decimal: ',', price: '{amount}\u00a0{symbol}' },
+    ru: { thousands: '\u00a0', decimal: ',', price: '{amount}\u00a0{symbol}' },
+  } satisfies Record<Lang, { thousands: string; decimal: string; price: string }>,
   locales: { en: 'en-IE', ro: 'ro-RO', ru: 'ru-RU' } satisfies Record<Lang, string>,
   timeZone: 'Europe/Brussels',
   phone: '+00 000 000 000',
@@ -219,7 +226,7 @@ export const trust = {
   items: [
     { value: 12, decimals: 0, suffix: '', label: l('years in business', 'ani de activitate', 'лет работы') },
     { value: 8400, decimals: 0, suffix: '+', label: l('cars serviced', 'mașini reparate', 'машин обслужено') },
-    { value: 4.9, decimals: 1, suffix: '', label: l('average rating out of 5', 'nota medie din 5', 'средняя оценка из 5') },
+    { value: 4.9, decimals: 1, suffix: '', label: l('rating out of 5', 'nota din 5', 'оценка из 5') },
     { value: 24, decimals: 0, suffix: '', label: l('months of warranty', 'luni de garanție', 'месяца гарантии') },
   ],
 }

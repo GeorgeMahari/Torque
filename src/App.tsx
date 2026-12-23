@@ -1,13 +1,15 @@
-import { domMax, LazyMotion, MotionConfig } from 'framer-motion'
+import { LazyMotion, MotionConfig } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { AppContext, prefersReducedMotion, scrollToId, type AppState } from './app-context'
+import { AppContext, layOutEverything, prefersReducedMotion, scrollToId, type AppState } from './app-context'
 import { Footer, Header, MobileBar, Toasts } from './components/Shell'
 import { seo } from './content'
 import { changeBooking, emptyBooking, type Booking } from './lib/booking'
 import { href, parseRoute, type Route } from './lib/routes'
 import { Home } from './sections/Home'
 import { Legal, Missing } from './sections/Legal'
+
+const motionFeatures = () => import('./motion-features').then((file) => file.default)
 
 export function App({ initial }: { initial: Route }) {
   const [route, setRoute] = useState(initial)
@@ -38,6 +40,7 @@ export function App({ initial }: { initial: Route }) {
     history.pushState(null, '', href(next) + location.search + (hash && `#${hash}`))
     show(next, () => {
       if (samePage) return
+      layOutEverything()
       if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: 'instant' })
       else scrollTo({ top: 0, behavior: 'instant' })
     })
@@ -77,7 +80,7 @@ export function App({ initial }: { initial: Route }) {
   return (
     <AppContext value={app}>
       <MotionConfig reducedMotion="user">
-        <LazyMotion features={domMax} strict>
+        <LazyMotion features={motionFeatures} strict>
           <Header />
           <main id="main" tabIndex={-1} className="outline-none">
             {page === 'home' ? <Home /> : page === 'missing' ? <Missing /> : <Legal page={page} />}

@@ -101,6 +101,9 @@
 @media (min-width: 1024px) { .section { padding-block: 112px; } }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
+/* Sections far below the fold skip layout while the page starts. See revealSections(). */
+.later { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
 /* ---- Service drawer: side panel on desktop, sheet on phones ---- */
 .drawer { position: fixed; inset: auto 0 0 0; margin: 0; width: 100%; max-width: none; max-height: 90dvh; border: 0; background: var(--color-panel); color: var(--color-paper); border-radius: 10px 10px 0 0; overscroll-behavior: contain; transform: translateY(100%); transition: transform 280ms var(--ease-in), display 280ms allow-discrete, overlay 280ms allow-discrete; }
 .drawer[open] { transform: none; transition-duration: var(--dur-slow); transition-timing-function: var(--ease-out); }

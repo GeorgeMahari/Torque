@@ -20,8 +20,9 @@ const font = (name) => {
   return `<link rel="preload" href="${base}assets/${file}" as="font" type="font/woff2" crossorigin />`
 }
 const fonts = (lang) => {
-  const subset = lang === 'ru' ? 'cyrillic' : 'latin'
-  return [font(`sofia-sans-extra-condensed-${subset}-wght`), font(`onest-${subset}-wght`)].join('\n    ')
+  // Fonts that arrive together cost one layout; fonts that trickle in cost one each.
+  const subsets = { en: ['latin'], ro: ['latin', 'latin-ext'], ru: ['latin', 'cyrillic'] }[lang]
+  return subsets.flatMap((s) => [font(`sofia-sans-extra-condensed-${s}-wght`), font(`onest-${s}-wght`)]).join('\n    ')
 }
 
 const write = async (path, lang, page) => {

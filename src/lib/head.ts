@@ -33,7 +33,7 @@ export function headTags(lang: Lang, page: Page, origin: string, base: string) {
     const data = {
       '@context': 'https://schema.org', '@type': 'AutoRepair', name: brand.name, url: url(lang), image,
       telephone: business.phone, email: business.email, address: business.address[lang],
-      makesOffer: services.map((s) => ({ '@type': 'Offer', name: s.name[lang], price: s.price, priceCurrency: business.currency })),
+      makesOffer: services.map((s) => ({ '@type': 'Offer', name: s.name[lang], price: s.price, priceCurrency: business.currency.code })),
     }
     tags.push(`<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`)
   }

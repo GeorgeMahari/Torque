@@ -3,7 +3,7 @@
  * It clicks and types on the real page, so what it shows is what the site does.
  * Escape, the stop button or any real click ends it.
  */
-import { prefersReducedMotion } from './app-context'
+import { layOutEverything, prefersReducedMotion } from './app-context'
 import { languages, tour as copy, type Lang, type Text } from './content'
 
 class Stopped extends Error {}
@@ -117,6 +117,7 @@ export async function start() {
     await wait(260)
   }
 
+  layOutEverything()
   try {
     window.scrollTo({ top: 0, behavior: 'instant' })
     say(copy.hero)
