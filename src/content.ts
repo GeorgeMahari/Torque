@@ -390,6 +390,8 @@ export const common = {
   allServices: l('Every service, with a price', 'Fiecare serviciu, cu preț', 'Все услуги с ценами'),
   allServicesText: l('Prices start at the smallest car class. Open a service to see what it covers.', 'Prețurile pornesc de la cea mai mică clasă. Deschide un serviciu ca să vezi ce include.', 'Цены указаны для самого компактного класса. Откройте услугу, чтобы увидеть состав.'),
   addToBooking: l('Book this service', 'Programează serviciul', 'Записаться на услугу'),
+  missingTitle: l('This page took a wrong turn', 'Pagina asta a greșit drumul', 'Эта страница свернула не туда'),
+  missingText: l('The address may be mistyped, or the page has moved.', 'Adresa poate fi scrisă greșit sau pagina a fost mutată.', 'Возможно, адрес введён с ошибкой или страница перемещена.'),
   backHome: l('Back to the home page', 'Înapoi la pagina principală', 'На главную'),
 }
 
@@ -421,6 +423,10 @@ export const seo = {
   privacy: {
     title: l('Privacy | TORQUE', 'Confidențialitate | TORQUE', 'Конфиденциальность | TORQUE'),
     description: l('How the TORQUE demo site treats your data: nothing you enter leaves your browser.', 'Cum tratează site-ul demo TORQUE datele tale: nimic nu părăsește browserul.', 'Как демо-сайт TORQUE обращается с данными: они не покидают ваш браузер.'),
+  },
+  missing: {
+    title: l('Page not found | TORQUE', 'Pagină inexistentă | TORQUE', 'Страница не найдена | TORQUE'),
+    description: l('This page does not exist.', 'Această pagină nu există.', 'Такой страницы нет.'),
   },
   terms: {
     title: l('Terms | TORQUE', 'Termeni | TORQUE', 'Условия | TORQUE'),
