@@ -1,7 +1,6 @@
-// Lighthouse on the built site, mobile preset, median of several runs. Usage: npm run qa:lighthouse [runs] [path ...]
+// Lighthouse on the built site, mobile preset, the run with the median performance score. Usage: npm run qa:lighthouse [runs] [path ...]
 import { launch } from 'chrome-launcher'
 import lighthouse from 'lighthouse'
-import { computeMedianRun } from 'lighthouse/core/lib/median-run.js'
 import { serve } from './serve.mjs'
 
 const [runs = '5', ...given] = process.argv.slice(2)
@@ -15,7 +14,7 @@ for (const path of paths) {
     const { lhr } = await lighthouse(site.url + path, { port: chrome.port, logLevel: 'error', onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'] })
     results.push(lhr)
   }
-  const lhr = computeMedianRun(results)
+  const lhr = results.toSorted((a, b) => a.categories.performance.score - b.categories.performance.score)[Math.floor(results.length / 2)]
   const categories = Object.values(lhr.categories)
   low ||= categories.some((c) => c.score < 0.9)
   console.log(`/${path}`, categories.map((c) => `${c.title} ${Math.round(c.score * 100)}`).join(', '))

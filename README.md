@@ -56,7 +56,7 @@ Pushing to `main` runs the checks, builds with the right base path and publishes
 npm run build
 npm run qa:flow         # books appointments, tests keyboard, languages, tour and accessibility
 npm run qa:shots        # screenshots at 360, 768, 1280 and 1920 px
-npm run qa:lighthouse   # median of five mobile runs
+npm run qa:lighthouse   # median of five mobile runs; add "-- 5 ru/" for another page
 ```
 
 These use an installed copy of Google Chrome.
