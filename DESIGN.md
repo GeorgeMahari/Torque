@@ -23,7 +23,7 @@ Text on yellow is always `ink` (about 11:1). White on yellow fails AA and is not
 ## Space and shape
 - 4px base: 4, 8, 12, 16, 24, 32, 48, 72, 112. Sections breathe at 72 (phone) and 112 (desktop).
 - Corners: 4px on controls, 6px on panels. Machined, not soft. Full circles only for things that rotate.
-- Lists of services are rows in a price board, not a grid of icon cards. Panels are never nested.
+- Service cards lead with a rendered part, never an icon. Panels are never nested.
 - No eyebrow labels over headings, no gradient text, no glow.
 
 ## Motion
