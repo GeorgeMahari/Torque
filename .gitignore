@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-ssr
+.lighthouse
+.env*
+*.log
+*.tsbuildinfo
