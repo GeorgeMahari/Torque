@@ -188,7 +188,7 @@ const builds: Record<string, { size: [number, number]; build: Build }> = {
       group.add(createDisc(), createCaliper(accent, onAccent, brand.name, 1.75))
       group.rotation.set(-0.5, 0.62, 0.1)
       scene.add(group)
-      aim(camera, 24, 0, 0.1, 11.6, 0, 0.05, 0)
+      aim(camera, 24, 0, 0.2, 12.6, 0, 0.12, 0)
     },
   },
   'part-tires': {
